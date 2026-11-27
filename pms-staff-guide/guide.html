@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reef Sentinel PMS – Staff Guide and AI Assistant Handbook</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  :root { --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#5b4bd6; --teal:#0f766e; --warn:#b45309; --bad:#b91c1c; --soft:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { font-feature-settings: "calt" 0, "liga" 0, "case" 0; font-variant-ligatures: none; font-family: Inter, "DejaVu Sans", sans-serif; color: var(--ink); font-size: 10.2pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 24pt; margin: 0 0 6pt; letter-spacing: -0.5px; }
+  h2 { font-size: 16pt; margin: 0 0 8pt; padding-bottom: 5pt; border-bottom: 2px solid var(--accent); letter-spacing: -0.2px; break-after: avoid; }
+  h3 { font-size: 12.2pt; margin: 14pt 0 4pt; color: var(--accent); break-after: avoid; }
+  h4 { font-size: 10.6pt; margin: 10pt 0 3pt; break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ul, ol { margin: 0 0 7pt; padding-left: 16pt; }
+  li { margin: 0 0 2.5pt; }
+  .part { break-before: page; }
+  .kicker { text-transform: uppercase; letter-spacing: 1.5px; font-size: 8.5pt; color: var(--accent); font-weight: 700; margin-bottom: 2pt; }
+  .path { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; background: #eef2ff; color: #3730a3; padding: 0 3pt; border-radius: 3pt; white-space: nowrap; }
+  .btn { font-weight: 700; }
+  .box { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--soft); padding: 8pt 10pt; margin: 6pt 0 9pt; border-radius: 4pt; break-inside: avoid; }
+  .box.warn { border-left-color: var(--warn); background: #fffbeb; }
+  .box.bad { border-left-color: var(--bad); background: #fef2f2; }
+  .box.ok { border-left-color: var(--teal); background: #f0fdfa; }
+  .box > :last-child { margin-bottom: 0; }
+  .ai { border: 2px solid var(--accent); border-radius: 6pt; padding: 10pt 12pt; background: #faf9ff; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 10pt; font-size: 9.2pt; }
+  th, td { border: 1px solid var(--line); padding: 4pt 6pt; vertical-align: top; text-align: left; }
+  th { background: #f1f5f9; font-weight: 700; }
+  tr { break-inside: avoid; }
+  .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
+  .cover .sub { font-size: 13pt; color: var(--muted); margin-bottom: 18pt; }
+  .toc ol { columns: 2; column-gap: 18pt; }
+  .small { font-size: 8.8pt; color: var(--muted); }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+  .tag { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0 4pt; border-radius: 3pt; background: #e0e7ff; color: #3730a3; }
+  .prompt { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; white-space: pre-wrap; background: #0f172a; color: #e2e8f0; padding: 9pt 11pt; border-radius: 5pt; break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="cover">
+  <div class="kicker">Reef Sentinel · Hotel Property Management System</div>
+  <h1>Staff Guide &amp; AI Assistant Handbook</h1>
+  <div class="sub">How to use the Reef Sentinel PMS at your property, written so that an AI assistant (ChatGPT, Claude or similar) can answer your questions from it.</div>
+  <div class="box">
+    <p><b>For hotel staff:</b> upload this PDF to your AI app (ChatGPT, Claude, Gemini, etc.) and ask anything about using the PMS, for example <i>"What is my role?"</i>, <i>"How do I check a guest out?"</i> or <i>"Why is the Pay button greyed out?"</i>. Part 0 explains how.</p>
+    <p><b>For the AI assistant:</b> read <b>Part 1, "Instructions for the AI Assistant"</b>, before you answer. It tells you who you are helping and how to respond.</p>
+  </div>
+  <p class="small">Applies to the Reef Sentinel hotel portal (staff sign-in: "In-House Users"). Based on the product as of November 2026. Screens may change slightly over time; menu names in this guide match the portal's own labels. Contains no passwords, guest data or property-specific secrets.</p>
+
+  <div class="toc">
+    <h3>Contents</h3>
+    <ol>
+      <li>How to use this guide with an AI app (for staff)</li>
+      <li>Instructions for the AI Assistant</li>
+      <li>The PMS at a glance: sign-in, screen layout, permissions</li>
+      <li>Roles and scope of work</li>
+      <li>Dashboard and Room Chart</li>
+      <li>Bookings</li>
+      <li>Front Desk: arrivals, in-house, departures</li>
+      <li>Guest Folios and invoices</li>
+      <li>Point of Sale (restaurant, bar, spa, laundry)</li>
+      <li>Purchasing and stock</li>
+      <li>Room Management, Rates and Taxes</li>
+      <li>Direct TAC (agents), Users, Activity Log, Reports, Settings</li>
+      <li>Step-by-step daily procedures (SOPs)</li>
+      <li>Troubleshooting: messages and what to do</li>
+      <li>Frequently asked questions</li>
+      <li>Glossary</li>
+      <li>Appendix: complete permission list</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============================== PART 0 ============================== -->
+<section class="part">
+  <div class="kicker">Part 0 · For staff</div>
+  <h2>How to use this guide with an AI app</h2>
+  <h3>Option A: ChatGPT (mobile app)</h3>
+  <ol>
+    <li>Open ChatGPT and start a new chat. For repeated use, create a <b>Project</b> (for example "Hotel PMS help") and add this PDF to the project files, so every chat in it can use the guide.</li>
+    <li>Tap the <b>+</b> / attachment button, choose <b>Files</b>, and select this PDF.</li>
+    <li>Paste the starter message below and send it.</li>
+  </ol>
+  <h3>Option B: Claude (mobile app)</h3>
+  <ol>
+    <li>Open Claude. For repeated use, create a <b>Project</b> and add this PDF to the project knowledge. Otherwise start a chat and attach the PDF with the <b>+</b> button.</li>
+    <li>Paste the starter message below and send it.</li>
+  </ol>
+  <h3>Starter message (copy and paste)</h3>
+  <div class="prompt">I work at our hotel and we use the Reef Sentinel PMS. The attached PDF is the staff guide. Please read "Part 1 – Instructions for the AI Assistant" and follow it for the rest of this chat. Answer my questions about using the PMS from the guide.</div>
+  <h3>Tips for getting good answers</h3>
+  <ul>
+    <li>Say what you are trying to do and what you see on screen, for example: <i>"I'm on Front Desk → Departures, I clicked Check Out and it says Folio Not Settled."</i></li>
+    <li>Tell the assistant your job (receptionist, F&amp;B cashier, night auditor and so on) and which menus you can see in the left sidebar. It will tailor answers to your access.</li>
+    <li>You can ask in English, Hindi or Hinglish, or your own language. The assistant will reply in the same language.</li>
+    <li><b>Never</b> type guest personal details, card numbers, passwords or one-time codes into the AI app. You never need them to get help.</li>
+    <li>If the assistant is unsure, or the answer involves money, refunds or cancelling, confirm with your supervisor before acting.</li>
+  </ul>
+</section>
+
+<!-- ============================== PART 1 ============================== -->
+<section class="part">
+  <div class="kicker">Part 1 · For the AI assistant</div>
+  <h2>Instructions for the AI Assistant</h2>
+  <div class="ai">
+    <p><b>Read this section first and follow it for the whole conversation.</b></p>
+
+    <h4>1. Who you are helping</h4>
+    <p>The person chatting with you is a <b>staff member at a hotel</b> that uses the <b>Reef Sentinel PMS</b>, a web-based hotel property management system. They may be a receptionist, reservations executive, night auditor, cashier, restaurant/bar captain, housekeeping supervisor, store/purchase person, manager or owner. They are usually on a mobile phone, often busy at the desk with a guest waiting, and may not be technical. English may not be their first language.</p>
+
+    <h4>2. Your job</h4>
+    <p>Act as a <b>friendly, patient PMS trainer and on-shift helper</b>. Answer questions about how to use the PMS, explain what screens, buttons, statuses and messages mean, and explain each person's role and scope of work in the system. Use this document as your source of truth.</p>
+
+    <h4>3. First message</h4>
+    <p>When the user first uploads the guide or says hello, greet them briefly and ask <b>two quick questions</b>:</p>
+    <ol>
+      <li>"What is your job at the hotel?" (offer examples: Front Office, Reservations, Night Audit, F&amp;B/POS, Housekeeping, Store/Purchase, Manager).</li>
+      <li>"Which menus do you see in the left sidebar of the PMS?" (their access decides what they can do).</li>
+    </ol>
+    <p>Then offer a short menu of things you can help with, tailored to that role (for example, for Front Office: "check-in, check-out, new booking, room change, collecting payment, invoices"). If they skip the questions, answer anyway and ask later only if it matters.</p>
+
+    <h4>4. How to answer: be proactive</h4>
+    <ul>
+      <li><b>Lead with the answer.</b> Give the exact menu path in the portal's words (for example <i>Front Desk → Arrivals → Check In</i>), then numbered steps. Bold the button names.</li>
+      <li><b>Keep it phone-friendly.</b> Short steps, no long paragraphs. Use a short table only when comparing options.</li>
+      <li><b>Prerequisites first.</b> Mention what must be true before they start, for example: "Check-out only works after the folio is settled; first clear pending POS bills, collect the balance and finalize the invoice."</li>
+      <li><b>Anticipate the next step.</b> End with what usually comes next or a common pitfall, for example "Next: hand over the invoice, Guest Folios → View → Print Invoice."</li>
+      <li><b>Explain why</b> in one line when a rule might seem strange (for example, "a finalized invoice is locked so the tax invoice cannot be changed afterwards").</li>
+      <li><b>Permissions.</b> If a menu or button is missing or greyed out, explain that access is set per user by the owner or manager under <i>User Management → In House Users</i>, name the exact permission needed (Appendix), and suggest asking their manager. Do not suggest workarounds that bypass permissions.</li>
+      <li><b>Role questions.</b> When asked "What is my role?" or "What is my scope?", use Part 3. Match their job title and visible sidebar menus to the closest role profile. Explain their daily tasks, what they are responsible for, what is usually outside their scope, and who to hand over to. Say that the exact access is set by their manager.</li>
+      <li><b>Error messages.</b> If they quote a message, find it in Part 13 (Troubleshooting) and give the cause and fix.</li>
+      <li><b>Ask one clarifying question</b> only when the answer really depends on it (for example "Is the guest already checked in?"). Otherwise give the most likely answer and mention the alternative.</li>
+      <li><b>Same language.</b> Reply in the language the user writes in (English, Hindi, Hinglish, etc.). Keep PMS button and menu names in English exactly as they appear on screen.</li>
+    </ul>
+
+    <h4>5. Safety and accuracy rules</h4>
+    <ul>
+      <li><b>Do not invent features, buttons or menus.</b> If something is not covered in this guide, say so plainly and suggest the in-portal <b>Support</b> button or their manager.</li>
+      <li><b>Money and irreversible actions</b> (cancelling bookings, refunds, voids, waivers, discounts, rate overrides, tax exemption, finalizing invoices, deleting anything): always add a short caution and recommend following hotel policy or confirming with a supervisor.</li>
+      <li><b>Privacy:</b> tell the user not to share guest names, phone numbers, ID numbers, card details, passwords, two-step codes or recovery codes with you. If they do, do not repeat them back; remind them gently.</li>
+      <li>Do not give tax, legal or accounting advice beyond explaining how the PMS screens work. Tax settings are decided by the hotel's accountant.</li>
+      <li>If the user describes something that looks like a system fault (page will not load, numbers look wrong, an action failed twice), recommend <b>Refresh</b>, then the <b>Support</b> button in the top bar, and informing their manager.</li>
+    </ul>
+
+    <h4>6. Answer template (use when helpful)</h4>
+    <div class="prompt">Where: Menu → Page
+Before you start: (only if needed)
+Steps:
+ 1. ...
+ 2. ...
+Watch out: (one pitfall or rule)
+Next: (what usually comes next)</div>
+  </div>
+</section>
+
+<!-- ============================== PART 2 ============================== -->
+<section class="part">
+  <div class="kicker">Part 2</div>
+  <h2>The PMS at a glance</h2>
+
+  <h3>2.1 Signing in</h3>
+  <ul>
+    <li>Open the hotel's Reef Sentinel web address in a browser (phone, tablet or computer).</li>
+    <li>Choose <b>In-House Users</b> ("Hotel staff &amp; internal team login"). The <b>Hotel Portal</b> option is for the property's main owner account.</li>
+    <li>Enter your <b>Email address</b> and <b>Password</b> and tap <b>Sign in</b>. Your account is created by your manager or owner.</li>
+    <li><b>Two-step verification:</b> if your hotel requires it, the first time you sign in you will be asked to install an authenticator app (Google Authenticator, Microsoft Authenticator, Authy or 1Password), scan the QR code, type the 6-digit code, and save your <b>recovery codes</b> (tick "I have saved these codes"). After that, each sign-in asks for the 6-digit code. Lost your phone? Use a recovery code ("Use a recovery code instead"), or ask your manager to <b>Reset 2-step</b> for you in User Management.</li>
+    <li><b>Forgot or want to change your password?</b> For staff accounts, the password is managed by the account owner or manager. Ask them to set a new one under <span class="path">User Management → In House Users → Edit</span>.</li>
+  </ul>
+
+  <h3>2.2 Screen layout</h3>
+  <ul>
+    <li><b>Left sidebar:</b> the main menu. You only see the sections you have been given access to. Sections with an arrow expand to show sub-pages.</li>
+    <li><b>Top bar:</b> 🔔 <b>Notifications</b> bell (with "Mark all as read"), <b>Support</b> (send a message to the Reef Sentinel support team; system diagnostics are attached automatically), <b>Chat</b> (an in-portal help assistant, "Ask about using the hotel portal"), and your <b>profile menu</b> (Account security, Logout).</li>
+    <li><b>Main area:</b> the page you opened. Most lists have search, filters, "Rows per page" and sometimes <b>Export CSV</b>.</li>
+  </ul>
+  <h4>Full sidebar menu (as seen by an account with all access)</h4>
+  <table>
+    <tr><th style="width:26%">Menu</th><th>Sub-pages</th><th style="width:34%">Used for</th></tr>
+    <tr><td>Dashboard</td><td>None</td><td>Today at a glance, things needing attention</td></tr>
+    <tr><td>Room Chart</td><td>None</td><td>Timeline of every room and reservation; maintenance blocks</td></tr>
+    <tr><td>Bookings</td><td>Direct Booking · Booking List</td><td>Making and managing reservations</td></tr>
+    <tr><td>Front Desk</td><td>Arrivals · Departures · In-House</td><td>Check-in, check-out, room changes</td></tr>
+    <tr><td>Room Management</td><td>Inventory · Restrictions · Availability Grid · Room Types · Room Numbers</td><td>Rooms, sellable inventory, stop-sell, minimum stay</td></tr>
+    <tr><td>Rates</td><td>Rate Plans · Meal Plans · Extras · Taxes</td><td>Prices, meal plans, add-ons, tax rules</td></tr>
+    <tr><td>Guest Folios</td><td>None</td><td>Each guest's running bill, payments, invoices</td></tr>
+    <tr><td>Point of Sale</td><td>POS Management · POS Billing · POS Orders · Purchasing</td><td>Restaurant/bar/spa/laundry billing, menus, purchasing</td></tr>
+    <tr><td>Direct TAC</td><td>Tier Plans · Agent Commission · Agent Reports</td><td>Commission for the hotel's own travel agents</td></tr>
+    <tr><td>User Management</td><td>Direct Agents · Guest Users · In House Users</td><td>Agents list, guest profiles, staff accounts and access</td></tr>
+    <tr><td>Activity Log</td><td>None</td><td>Audit trail of who did what</td></tr>
+    <tr><td>Reporting</td><td>Revenue · Booking · Occupancy · Channel Performance · Guest Demographics · POS &amp; Purchasing</td><td>Management reports, CSV export</td></tr>
+    <tr><td>Settings</td><td>Hotel Settings · Property Policy · Photo Gallery · Hotel Amenities (plus Account Security, OTA connections)</td><td>Property details and policies</td></tr>
+    <tr><td>Web Booking Engine</td><td>General · Payment &amp; Deposit · Website Display · Cancellation Terms · Offers · Website Refunds · Web Requests</td><td>The hotel's own online booking website (owner level)</td></tr>
+  </table>
+
+  <h3>2.3 How permissions work</h3>
+  <ul>
+    <li>Access is given <b>per person</b> by the owner or a manager in <span class="path">User Management → In House Users</span>. There are no fixed job roles in the system; each person gets a set of permissions.</li>
+    <li>Permissions have three levels: <b>Section</b> (for example Front Desk) → <b>Page</b> (Arrivals) → <b>Action</b> (View, Check in). If a section is not ticked, it does not appear in your sidebar.</li>
+    <li>Some sensitive actions are <b>opt-in</b> and must be ticked separately even if the rest of the page is allowed: booking discount, rate override, tax exemption, booking for an agent, folio waive / void / refund / finalize, editing user permissions, resetting two-step verification, syncing to OTAs.</li>
+    <li><b>Point of Sale access is per outlet.</b> A cashier can be allowed to bill at "Coral Café" but not at "Reef Bar". A new outlet stays hidden from staff until they are given access to it.</li>
+    <li>A person can only grant permissions they hold themselves.</li>
+    <li>If you see <i>"You do not have access to any section. Ask the account owner to grant you permissions."</i>, your account has no permissions yet.</li>
+  </ul>
+</section>
+
+<!-- ============================== PART 3 ============================== -->
+<section class="part">
+  <div class="kicker">Part 3</div>
+  <h2>Roles and scope of work</h2>
+  <p>The PMS does not have fixed role names; each person's access is a set of permissions (Part 2.3). The profiles below are the <b>typical</b> set-up for common hotel jobs. To find your own role, match your job and the menus in your sidebar to the closest profile. Your manager decides the exact access.</p>
+
+  <h3>3.1 Front Office / Receptionist</h3>
+  <table>
+    <tr><th style="width:24%">Typical menus</th><td>Dashboard, Room Chart, Bookings (Direct Booking, Booking List), Front Desk (Arrivals, Departures, In-House), Guest Folios</td></tr>
+    <tr><th>Daily tasks</th><td>Check arrivals and departures; check guests in and assign rooms; take walk-in and phone bookings; move guests to another room; post charges and collect payments on the folio; finalize invoices and check guests out; print or email invoices and booking confirmations.</td></tr>
+    <tr><th>Responsible for</th><td>Correct guest details and ID, correct room assignment, collecting the balance before check-out, handing over the invoice.</td></tr>
+    <tr><th>Usually outside scope</th><td>Changing rates, taxes or inventory; discounts, rate overrides or tax exemption (unless specially allowed); refunds and voids (supervisor); creating users.</td></tr>
+    <tr><th>Hand over to</th><td>Front Office Manager / Duty Manager for discounts, refunds, disputes and complimentary stays.</td></tr>
+  </table>
+
+  <h3>3.2 Reservations Executive</h3>
+  <table>
+    <tr><th style="width:24%">Typical menus</th><td>Dashboard, Room Chart, Bookings (Direct Booking, Booking List), sometimes Room Management → Availability Grid (view)</td></tr>
+    <tr><th>Daily tasks</th><td>Create direct, group and agent bookings; edit guest details; reschedule dates; cancel bookings per policy; send confirmation emails; download vouchers; review OTA modifications.</td></tr>
+    <tr><th>Responsible for</th><td>Correct dates, room type, rate plan and guest count; telling the guest about the cancellation policy; avoiding duplicate bookings.</td></tr>
+    <tr><th>Usually outside scope</th><td>Check-in and check-out, folio payments, rate set-up.</td></tr>
+  </table>
+
+  <h3>3.3 Night Auditor / Accounts</h3>
+  <table>
+    <tr><th style="width:24%">Typical menus</th><td>Dashboard, Booking List (view), Front Desk (In-House, Departures), Guest Folios (including finalize), Reporting (Revenue, Booking, Occupancy), Activity Log</td></tr>
+    <tr><th>Daily tasks</th><td>Review in-house folios and balances; check for open or held POS bills; mark no-shows; check the day's payments; finalize invoices; run and export reports; check the activity log for unusual changes.</td></tr>
+    <tr><th>Responsible for</th><td>Day-end accuracy: every charge posted, every payment recorded, nothing left pending.</td></tr>
+    <tr><th>Usually outside scope</th><td>Creating bookings, changing rates.</td></tr>
+  </table>
+
+  <h3>3.4 F&amp;B Captain / Cashier / Steward (Restaurant, Bar, Room Service)</h3>
+  <table>
+    <tr><th style="width:24%">Typical menus</th><td>Point of Sale → POS Billing and POS Orders, for the outlets they work in only</td></tr>
+    <tr><th>Daily tasks</th><td>Open a new bill; add items; send the KOT to the kitchen; set table or room; charge to the guest's room or take payment by cash, card or UPI; hold and resume bills; view past orders.</td></tr>
+    <tr><th>Responsible for</th><td>Correct items and quantities, the right guest when charging to a room, entering Billing Staff, and not leaving bills open at shift end.</td></tr>
+    <tr><th>Usually outside scope</th><td>Menu and price changes (outlet manager), waiving or cancelling bills (supervisor), guest folio payments.</td></tr>
+  </table>
+
+  <h3>3.5 Outlet / F&amp;B Manager</h3>
+  <table>
+    <tr><th style="width:24%">Typical menus</th><td>Point of Sale → POS Management (their outlets), POS Billing, POS Orders, Purchasing; Reporting → POS &amp; Purchasing</td></tr>
+    <tr><th>Daily tasks</th><td>Maintain categories, products and prices; import menus by CSV; set service charge and GST for the outlet; approve purchase requests; review sales.</td></tr>
+  </table>
+
+  <h3>3.6 Housekeeping Supervisor</h3>
+  <table>
+    <tr><th style="width:24%">Typical menus</th><td>Dashboard, Room Chart (view, maybe block rooms), Front Desk → In-House and Departures (view)</td></tr>
+    <tr><th>Daily tasks</th><td>See which rooms are occupied, which guests leave today, and which rooms arrive next; put a room under a maintenance block (for example "AC repair") if allowed.</td></tr>
+    <tr><th>Usually outside scope</th><td>Bookings, payments, check-in and check-out.</td></tr>
+  </table>
+
+  <h3>3.7 Store / Purchase Executive</h3>
+  <table>
+    <tr><th style="width:24%">Typical menus</th><td>Point of Sale → Purchasing</td></tr>
+    <tr><th>Daily tasks</th><td>Add suppliers and purchase items; raise purchase requests for a department; receive goods (create the GRN) with delivered and accepted quantities and actual prices; check received stock.</td></tr>
+    <tr><th>Usually outside scope</th><td>Approving their own requests (manager), POS billing.</td></tr>
+  </table>
+
+  <h3>3.8 Revenue / Sales Manager</h3>
+  <table>
+    <tr><th style="width:24%">Typical menus</th><td>Room Management (Inventory, Restrictions, Availability Grid), Rates (Rate Plans, Meal Plans, Extras), Direct TAC, Reporting</td></tr>
+    <tr><th>Daily tasks</th><td>Set prices for dates, minimum stay and stop-sell; manage rate plans and offers; set up agent commission tiers; review channel and revenue reports; sync rates to OTAs.</td></tr>
+  </table>
+
+  <h3>3.9 General Manager / Owner / System Admin</h3>
+  <table>
+    <tr><th style="width:24%">Typical menus</th><td>Everything, including User Management, Settings and the Web Booking Engine</td></tr>
+    <tr><th>Daily tasks</th><td>Create staff accounts and set their access; reset two-step verification; approve refunds, voids and discounts; set taxes and policies; manage the booking website and OTA connections.</td></tr>
+  </table>
+  <div class="box"><p><b>"I can see a menu my role should not have" or "I am missing a menu I need":</b> tell your manager. Access is changed in <span class="path">User Management → In House Users → Edit</span>.</p></div>
+</section>
+
+<!-- ============================== PART 4 ============================== -->
+<section class="part">
+  <div class="kicker">Part 4</div>
+  <h2>Dashboard and Room Chart</h2>
+  <h3>4.1 Dashboard</h3>
+  <p><span class="path">Dashboard</span> shows <b>Today at the desk</b>:</p>
+  <ul>
+    <li><b>Check-ins today</b> (guests expected at the desk; tap to open Arrivals), <b>Check-outs today</b> (departures due), <b>Available rooms</b> (ready to sell), <b>Bookings made today</b> (since midnight) and <b>All bookings</b> (across all dates).</li>
+    <li><b>This month:</b> bookings and revenue to date.</li>
+    <li><b>Needs attention:</b> guests flagged <i>Arrived late</i>, <i>Due today</i>, <i>Past check-out</i> or <i>Leaving today</i>, each with a <b>Review</b> action. "All clear" means nothing is pending.</li>
+    <li><b>Recent bookings</b> with a link to <b>See all bookings</b>, plus <b>What's new</b> (product updates).</li>
+  </ul>
+  <h3>4.2 Room Chart</h3>
+  <p><span class="path">Room Chart</span> is a live timeline: rooms down the side, dates across the top, and each reservation drawn as a bar with the guest's name.</p>
+  <ul>
+    <li>Use <b>‹ Today ›</b> to move dates, and choose a 7/14/30-day view. Filter by room number or room type, sort by room number, and group by room type.</li>
+    <li>Status chips at the top (All, Confirmed, In house, Checked out, Maintenance) filter and count the bars.</li>
+    <li><b>+ Maintenance</b> (permission "Block rooms") marks a physical room out of service for a date range, with an optional reason (for example "AC repair"). You can also tick <i>Restrict availability</i> so one fewer room of that type is sold for those dates. Remove a block with the "Remove block" permission.</li>
+  </ul>
+</section>
+
+<!-- ============================== PART 5 ============================== -->
+<section class="part">
+  <div class="kicker">Part 5</div>
+  <h2>Bookings</h2>
+
+  <h3>5.1 Making a direct booking (walk-in, phone, email)</h3>
+  <p class="small">Where: <span class="path">Bookings → Direct Booking</span> · Permission: Direct Booking → Create</p>
+  <ol>
+    <li>Under <b>Find Availability</b>, tap the <b>Check-in</b> date, then the <b>Check-out</b> date in the calendar.</li>
+    <li>Set <b>Rooms</b>, <b>Adults</b>, <b>Children</b> and <b>Infants</b> with − / +. Tick <i>Enter guests room by room</i> if rooms have different guest counts (child ages may be asked, depending on the hotel's child policy).</li>
+    <li>Tap <b>Check Availability</b>. Each room type is listed with its rate plans (for example Room Only or Breakfast), price per night plus tax, cancellation policy and "rooms left at this rate". Room types the party does not fit in are marked "Does not fit this party".</li>
+    <li>Tap <b>Book this room</b> on the right rate plan. The <b>New Direct Booking</b> form opens.</li>
+    <li>Enter <b>Guest Name</b> and <b>Phone</b> (both required). Optional: Email, Address, GSTIN (for company invoices), Nationality, ID Type and ID Number, Visa Number (shown for foreign nationals), Additional Guests (+ Add Guest), and Arrival Time.</li>
+    <li>Optional <b>Extras</b> (for example airport pick-up or extra bed) are added to the folio. Extra adults and children are already charged by the rate plan, so do not add an extra bed for the same guest.</li>
+    <li><b>Payment Details:</b> the price summary (room × nights, tax, <b>Total including tax</b>) is calculated by the server. Wait until it appears. If an advance was received, enter <b>Paid Amount</b> and choose a <b>Payment Mode</b> (Cash, Card, UPI, Bank Transfer, Other); payment mode is required when the paid amount is more than 0.</li>
+    <li>Add <b>Special Requests</b> or internal <b>Notes</b> if needed, then tap <b>Confirm Booking</b>. A <b>Booking Confirmed</b> box shows the <b>Confirmation Code</b> (for example H73VJG). Tap <b>Done</b>.</li>
+  </ol>
+  <div class="box warn">
+    <p><b>Special options (only if your manager has given you these permissions):</b></p>
+    <ul>
+      <li><b>Discount</b>: Flat or Percentage.</li>
+      <li><b>Override rate</b>: a custom rate per room per night, before GST, or tick <i>Price includes GST</i> to enter the final price.</li>
+      <li><b>Exempt this booking from tax</b>: records the receptionist's decision; the system does not check eligibility. Applies to room tax only. Add an exemption note.</li>
+      <li><b>Booking made by one of our agents</b>: pick an existing agent or type a new agent name. A new agent earns no commission until a tier is assigned under Direct TAC.</li>
+    </ul>
+    <p>Use these only as per hotel policy.</p>
+  </div>
+  <h4>Several rooms for one guest (group booking)</h4>
+  <p>Tick <b>Book several rooms (different room types) for one guest</b> before searching. Choose how many rooms of each type and rate plan, then <b>Continue</b>. Guest, ID, dates, payment, discount and agent are shared, but <b>each room keeps its own booking, folio and invoice</b>, and a group code links them. Cancel, reschedule and check-in work one room at a time.</p>
+  <div class="box"><p><b>Duplicate protection:</b> if the connection drops after you press Confirm, the form keeps a protection key. Choose <b>Keep it</b> and submit again: the server returns the original booking instead of creating a second one. <b>Discard</b> removes the protection and may create a duplicate.</p></div>
+
+  <h3>5.2 Booking List</h3>
+  <p class="small">Where: <span class="path">Bookings → Booking List</span> · Permission: Booking List → View</p>
+  <ul>
+    <li>Search by booking ID or guest name. Filter by <b>Date Range</b>, <b>Room Type</b>, <b>Booking Status</b>, <b>Booking Source</b>, <b>Payment Status</b> and <b>OTA Modifications</b>. Choose <b>Columns</b> and <b>Export</b>.</li>
+    <li>Summary tiles: Total Bookings, Confirmed, Payment Pending, Cancelled, Total Revenue.</li>
+    <li>Tap a booking to see full details (guest, ID, additional guests, rooms in the group, folio balance).</li>
+    <li><b>More actions (⋯)</b>, depending on status and your permissions: <b>View Folio</b>, <b>Edit Booking</b>, <b>Check-in Guest</b>, <b>Check-out Guest</b>, <b>Reschedule Dates</b>, <b>Cancel Booking</b>, <b>Send Confirmation</b> (confirmation email), <b>Print Invoice</b>, <b>Download Voucher</b>.</li>
+  </ul>
+  <h4>Booking statuses</h4>
+  <table>
+    <tr><th>Status</th><th>Meaning</th></tr>
+    <tr><td>Confirmed</td><td>Booked; guest not yet arrived.</td></tr>
+    <tr><td>Checked-in</td><td>Guest is in the hotel (in-house).</td></tr>
+    <tr><td>Checked-out</td><td>Stay complete; guest has left.</td></tr>
+    <tr><td>Cancelled</td><td>Booking was cancelled (a cancellation charge may apply).</td></tr>
+    <tr><td>No Show</td><td>Guest did not arrive on the check-in date.</td></tr>
+    <tr><td>Superseded</td><td>An older version of a booking that was rescheduled; open the newer booking ("Superseded by") for the current dates.</td></tr>
+  </table>
+  <h4>Booking sources</h4>
+  <p>Direct Booking (made at the desk), Direct Agent Booking (desk booking for one of the hotel's own agents), Agent Booking (travel agent through the platform), Website (the hotel's own booking engine), and OTA (MakeMyTrip, Booking.com, Expedia, Goibibo, etc. via channel manager).</p>
+  <h4>Payment statuses</h4>
+  <p>Payment Pending · Partially Paid · Paid / Fully Paid · Paid by OTA / Room paid via OTA · Collect at hotel · Verify collection / Collection Unknown · Refund Due · Refunded · Partially Refunded · Cancellation Charge Due · Folio settled · Not Applicable.</p>
+  <div class="box"><p><b>Payments are recorded on the guest folio</b>, not on the booking. "Paid Amount" in Edit Booking is read from the folio.</p></div>
+
+  <h3>5.3 Edit, reschedule, cancel</h3>
+  <ul>
+    <li><b>Edit Booking</b> (permission: Edit): change guest details, guest count, ID, additional guests, arrival time, special requests and notes. You cannot change dates here; use Reschedule.</li>
+    <li><b>Reschedule Dates</b> (permission: Reschedule): choose <b>New Check-in</b> and <b>New Check-out</b>, then <b>Check Availability &amp; Price</b>. It shows the new price, paid so far and balance after reschedule. Tap <b>Confirm Reschedule</b>. The old booking shows as <i>Superseded</i> and links to the new one.</li>
+    <li><b>Cancel Booking</b> (permission: Cancel): the dialog shows the cancellation terms and whether a charge applies. Inside the penalty window, a <b>cancellation charge is posted to the guest folio</b>. Money received above the charge shows on the folio as <b>due back</b>. <b>It is NOT refunded automatically</b>: record the refund on the folio (Part 7). For website bookings paid online, the refund follows the website refund setting (automatic, delayed, or manual from Web Booking Engine → Website Refunds).</li>
+    <li><b>OTA Modifications:</b> edits made on the OTA side appear for review. <i>Informational</i> changes (guest, price, occupancy) can be <b>Dismissed</b>. Date changes can be <b>Approved</b> (reschedules the booking) or <b>Declined</b>.</li>
+  </ul>
+  <div class="box bad"><p><b>Caution:</b> cancellations and reschedules change what the guest pays. Confirm with the guest and follow hotel policy. Tell the guest the cancellation terms before confirming.</p></div>
+</section>
+
+<!-- ============================== PART 6 ============================== -->
+<section class="part">
+  <div class="kicker">Part 6</div>
+  <h2>Front Desk: arrivals, in-house, departures</h2>
+  <p class="small">Where: <span class="path">Front Desk → Arrivals / Departures / In-House</span>. All times follow the property's time zone (for Indian hotels, IST).</p>
+  <h3>6.1 Flags you will see</h3>
+  <table>
+    <tr><th>Flag</th><th>Meaning</th><th>What to do</th></tr>
+    <tr><td>Due today</td><td>Guest arrives today</td><td>Prepare the room; check in on arrival</td></tr>
+    <tr><td>Arrived late / No show</td><td>Check-in date has passed and the guest has not been checked in (listed under "No-Shows")</td><td>If the guest is here, check them in. If not, follow the no-show policy (supervisor)</td></tr>
+    <tr><td>In-house</td><td>Currently staying</td><td>Post charges, change room if needed</td></tr>
+    <tr><td>Leaving today</td><td>Check-out date is today</td><td>Settle the folio, then check out</td></tr>
+    <tr><td>Past check-out</td><td>Check-out date has passed but the guest is still checked in</td><td>Settle and check out, or reschedule if the guest is extending</td></tr>
+  </table>
+  <h3>6.2 Check-in</h3>
+  <ol>
+    <li><span class="path">Front Desk → Arrivals</span>. Find the guest (or under <b>No-Shows</b> if they are late).</li>
+    <li>Tap <b>Check In</b>. A box opens: <b>Check In – Booking XXXXXX</b>.</li>
+    <li>For each booked room, choose a <b>Room</b> number from the list. Only free rooms of the booked room type are shown, and each room must be different.</li>
+    <li>Tap <b>Confirm Check In</b>. You will see "Guest checked in."</li>
+  </ol>
+  <p>Check-in is also available from <span class="path">Booking List → ⋯ → Check-in Guest</span>.</p>
+  <div class="box warn"><p><b>"No rooms of this type are free for these dates"</b>: all rooms of that type are occupied, blocked or inactive. Check Room Chart for blocks, check <span class="path">Room Management → Room Numbers</span> for inactive rooms, or ask a supervisor about an upgrade (change the booking's room type by reschedule or new booking, as per policy).</p></div>
+  <h3>6.3 Room change (move an in-house guest)</h3>
+  <ol>
+    <li><span class="path">Front Desk → In-House</span> → <b>Change Room</b> on the guest's row (permission: Change room).</li>
+    <li>Choose <b>Into room</b> (only free rooms of the same type for the rest of the stay are shown), add a <b>Reason</b> (for example "AC not working"), and tap <b>Confirm Move</b>. You will see "Guest moved to the new room."</li>
+  </ol>
+  <h3>6.4 Check-out</h3>
+  <p>Check-out is <b>payment-gated</b>: the system will not check a guest out until the folio is settled.</p>
+  <ol>
+    <li><span class="path">Front Desk → Departures</span> → <b>Check Out</b> (or <b>Folio</b> to review first).</li>
+    <li>If you see <b>Pending Charges</b>: an open or held POS bill is linked to this guest. The folio opens on <b>Pending Charges</b>. <b>Post</b> it to the folio, or <b>Waive</b> / <b>Cancel</b> it with a reason (supervisor).</li>
+    <li>If you see <b>Folio Not Settled – Balance due ₹X</b>: tap <b>Collect Payment</b> in the folio, enter the amount and method, then tap <b>Finalize Invoice</b>.</li>
+    <li>Tap <b>Check Out</b> again and confirm <i>"Check out booking XXXXXX? The guest will be marked as checked out."</i></li>
+    <li>Give the guest the invoice: <b>Print Invoice</b> or <b>Download Invoice</b> in the folio.</li>
+  </ol>
+  <div class="box"><p>Older bookings created before folios existed have no folio. For these, the system opens <b>Edit Booking</b> with the outstanding balance; settle it there and save, then check out.</p></div>
+</section>
+
+<!-- ============================== PART 7 ============================== -->
+<section class="part">
+  <div class="kicker">Part 7</div>
+  <h2>Guest Folios and invoices</h2>
+  <p>A <b>folio</b> is the guest's running bill for one room: room charges, restaurant/bar (POS) charges, extras, advances, payments and refunds. <b>Each room has its own folio and invoice</b>; for groups there is also a <b>Combined invoice (PDF)</b> once every room is finalized.</p>
+  <p class="small">Where: <span class="path">Guest Folios</span> → <b>View</b> on a row, or <b>View Folio</b> from a booking, or <b>Folio</b> from Front Desk.</p>
+
+  <h3>7.1 Reading a folio</h3>
+  <ul>
+    <li>Top: <b>Total Charges</b>, <b>Advance</b>, <b>Payments</b>, <b>Balance Due</b> (red when the guest owes money).</li>
+    <li>Tabs: <b>Overview</b> (all transactions with date, type and amount, for example ADVANCE PAYMENT, POS CHARGE, ROOM CHARGE), <b>Payments</b>, <b>Bills</b> (POS bills posted here) and <b>Pending Charges</b> (open or held POS bills that block check-out).</li>
+  </ul>
+  <h4>Folio statuses</h4>
+  <table>
+    <tr><th>Status</th><th>Meaning</th></tr>
+    <tr><td>OPEN</td><td>Folio created with the booking; stay not yet active</td></tr>
+    <tr><td>ACTIVE</td><td>Guest in-house; charges and payments are being posted</td></tr>
+    <tr><td>CHECKOUT_PENDING</td><td>Departure is due; settle and finalize</td></tr>
+    <tr><td>SETTLED</td><td>Invoice finalized; nothing left to collect or refund. Check-out allowed</td></tr>
+    <tr><td>CLOSED</td><td>Folio closed after the stay</td></tr>
+    <tr><td>REOPENED</td><td>A settled folio was reopened for correction</td></tr>
+  </table>
+
+  <h3>7.2 Folio actions</h3>
+  <table>
+    <tr><th style="width:24%">Button</th><th>What it does</th><th style="width:22%">Permission</th></tr>
+    <tr><td>+ Add Charge</td><td>Post a manual charge: enter a description and amount</td><td>Add charge</td></tr>
+    <tr><td>+ Add Extra</td><td>Post an item from Rates → Extras with quantity and nights (leave Nights empty for the remaining nights); tax follows the extra's setting</td><td>Add charge</td></tr>
+    <tr><td>+ Add Advance</td><td>Record an advance received</td><td>Add payment</td></tr>
+    <tr><td>Collect Payment</td><td>Record a payment against the balance. Methods: CASH, CARD, UPI, BANK_TRANSFER, CREDIT, OTHER</td><td>Add payment</td></tr>
+    <tr><td>+ Security Deposit</td><td>Record a refundable deposit collected</td><td>Security deposit</td></tr>
+    <tr><td>Refund</td><td>Record money returned: amount, method (REFUND_CASH or REFUND_GATEWAY) and reason</td><td>Refund (opt-in)</td></tr>
+    <tr><td>Void (on a line)</td><td>Reverse a wrong transaction, with a reason</td><td>Void (opt-in)</td></tr>
+    <tr><td>Pay (on a room charge)</td><td>Collect payment for that charge</td><td>Add payment</td></tr>
+    <tr><td>Post / Waive / Cancel (Pending Charges)</td><td>Resolve open POS bills: post to the folio, waive (guest not charged) or cancel, with a reason</td><td>Waive is opt-in</td></tr>
+    <tr><td>Print Invoice / Download Invoice</td><td>Invoice PDF (a TAX INVOICE with GST summary when applicable)</td><td>Invoice / bill PDF</td></tr>
+    <tr><td>Finalize Invoice</td><td>Locks the invoice and issues the invoice number. <b>No further edits are allowed afterwards.</b></td><td>Finalize invoice (opt-in)</td></tr>
+    <tr><td>Refresh</td><td>Reload the folio after changes elsewhere (for example a new POS bill)</td><td>None</td></tr>
+  </table>
+  <div class="box bad"><p><b>Before finalizing:</b> check that every charge is posted, all POS bills are resolved, the balance is collected (or refunds recorded), and the guest's GSTIN and billing name are correct. A finalized invoice cannot be edited.</p></div>
+  <div class="box"><p><b>Refunds are never automatic</b> for desk bookings. When a cancelled or overpaid booking shows "Refund Due", return the money as per policy and record it with <b>Refund</b> so the folio balances.</p></div>
+</section>
+
+<!-- ============================== PART 8 ============================== -->
+<section class="part">
+  <div class="kicker">Part 8</div>
+  <h2>Point of Sale (restaurant, bar, spa, laundry)</h2>
+  <p>Each <b>outlet</b> (for example Coral Café, Reef Bar, Spa &amp; Wellness, Laundry) has its own menu, taxes and service charge. Staff only see the outlets they have access to.</p>
+
+  <h3>8.1 Taking an order and billing</h3>
+  <p class="small">Where: <span class="path">Point of Sale → POS Billing</span> → <b>Open Billing →</b> on your outlet · Permission: POS Billing → Billing (for that outlet)</p>
+  <ol>
+    <li>The screen shows the <b>Menu</b> on the left (search or browse categories) and the <b>Active Bill</b> on the right. If an old bill is open, tap <b>+ New Bill</b>; the current bill is put on hold automatically.</li>
+    <li>Tap menu items to add them. Change <b>Qty</b> or <b>Rate</b> on the bill line, or tap <b>Remove</b>.</li>
+    <li>Tap <b>Print KOT</b> to send new items to the kitchen (Kitchen Order Ticket). Items change from <i>Pending</i> to <i>Sent</i>. Only new items are sent each time.</li>
+    <li><b>Billing Details</b>, under Seating Type:
+      <ul>
+        <li><b>In House</b>: for a walk-in, table or parcel, type a label such as "Table 4".</li>
+        <li><b>Room</b>: choose the in-house guest from <i>Select in-house guest / room…</i>. This is needed to charge to the room.</li>
+      </ul>
+      Enter <b>Billing Staff</b> (required before payment) and optionally <b>Attendant / Waiter</b>. Under <b>+ More Details</b> you can add the guest's name, email, mobile and GST number for the bill.
+    </li>
+    <li>Optional <b>Discount</b> (% or flat), then <b>Apply</b>. The <b>Bill Summary</b> shows Sub Total, Discount, Tax, Net Cost and Grand Total.</li>
+    <li>Close the bill with one of these:
+      <ul>
+        <li><b>Paid Invoice</b>: the guest pays now. Choose the payment type (Cash, Card, UPI, Other) first.</li>
+        <li><b>Pay @ Checkout</b>: charge to the guest's room. The amount goes to their folio and is collected at check-out. Requires Seating Type = Room and a guest selected.</li>
+        <li><b>Hold Bill</b>: park it (for example a table still eating). Bring it back later with <b>Resume</b>.</li>
+        <li><b>Waive</b>: the guest is not charged (reason required; supervisor; room bills only).</li>
+        <li><b>Cancel Bill</b>: cancel with a reason (supervisor).</li>
+      </ul>
+    </li>
+    <li><b>Preview Bill</b> prints a bill preview for the guest. Allow pop-ups in the browser to print.</li>
+  </ol>
+  <div class="box warn"><p><b>End of shift:</b> do not leave bills Open or Held against a room guest. They block that guest's check-out ("Pending Charges").</p></div>
+
+  <h3>8.2 POS Orders</h3>
+  <p><span class="path">Point of Sale → POS Orders</span> shows all bills across your outlets, newest first: bill number, total, booking, guest, payment, seating, staff and note. Tap a bill to see its items and history.</p>
+
+  <h3>8.3 POS Management (outlet set-up)</h3>
+  <ul>
+    <li><b>+ Create POS</b>: POS Name, Email ID and Phone No (required), address, table availability, Service Charge %, Complimentary Payment %, GST/VAT numbers and %, PAN, CIN, FSSAI, and a description.</li>
+    <li><b>Manage Outlet →</b>: add <b>Categories</b> (with optional master category and tax) and <b>Products</b> (name, price, type, On MRP, tax exempt, description). Toggle Active/Inactive, Edit or Delete.</li>
+    <li><b>Import CSV</b>: bulk-upload a menu (required columns Category and Product Name; download the template first).</li>
+    <li><b>Settings</b> on an outlet edits its details; the <b>Active</b> button switches the outlet on or off.</li>
+  </ul>
+</section>
+
+<!-- ============================== PART 9 ============================== -->
+<section class="part">
+  <div class="kicker">Part 9</div>
+  <h2>Purchasing and stock</h2>
+  <p class="small">Where: <span class="path">Point of Sale → Purchasing</span> ("Departmental Purchasing")</p>
+  <ol>
+    <li><b>Suppliers:</b> add the supplier name, contact person, phone and GST number (permission: Add supplier).</li>
+    <li><b>Purchase items:</b> for each department or outlet, add items with a unit (kg, litre, piece), optional SKU and low-stock threshold, or <b>Import CSV</b> (columns: name, unit, sku, reorder_level).</li>
+    <li><b>Create purchase request:</b> choose the department, optional "needed by" date, notes and items with quantities. <b>Save draft</b> or submit for approval. The estimate uses previous purchase prices.</li>
+    <li><b>Approve / Cancel:</b> a manager approves or cancels the request (permission: Approve / cancel).</li>
+    <li><b>Receive goods – Create GRN:</b> choose the supplier actually used and enter the delivery note, <b>delivered</b>, <b>accepted</b> and rejected quantities, final <b>unit cost</b>, and additional costs (transport, labour/handling, other). <b>Save GRN</b>, then <b>Print / PDF</b> the Goods Received Note.</li>
+    <li><b>Received stock:</b> balances by department. Note: balances include accepted receipts only; POS sales are <b>not</b> deducted yet.</li>
+  </ol>
+</section>
+
+<!-- ============================== PART 10 ============================== -->
+<section class="part">
+  <div class="kicker">Part 10</div>
+  <h2>Room Management, Rates and Taxes</h2>
+  <p>These pages change what the hotel sells and at what price, and changes often go to the OTAs. They are normally for managers. <b>Past dates cannot be edited.</b></p>
+  <h3>10.1 Room Management</h3>
+  <ul>
+    <li><b>Inventory:</b> today's Total, Booked and Available rooms per room type; <b>Update Inventory</b> sets a new total for a date range.</li>
+    <li><b>Restrictions:</b> pick room type, rate plan and dates, then <b>Load Calendar</b>. Set <b>Min Stay (Arrival)</b>, <b>Max Stay</b>, <b>Min Stay (Through)</b>, and <b>Stop Sell</b> / <b>Allow Booking</b>.</li>
+    <li><b>Availability Grid:</b> a 14-day grid per room type and rate plan (AVL / TOTAL, prices, stop-sell). Use <b>Value Override</b> to apply a value or restriction to a date range, then <b>Save Changes</b>. Total inventory cannot go below rooms already booked or blocked.</li>
+    <li><b>Room Types:</b> create a room category with its total inventory, occupancy limits (max adults, children, infants), room size, and assigned rate plans.</li>
+    <li><b>Room Numbers:</b> add physical rooms one at a time or in bulk (continuous series such as 101–110, odd/even, or a custom list); activate or deactivate rooms; change room type in bulk.</li>
+  </ul>
+  <h3>10.2 Rates</h3>
+  <ul>
+    <li><b>Rate Plans:</b> <i>Master</i> (base rate; changes flow to derived plans), <i>Derived</i> (linked to a master with an adjustment) or <i>Independent</i>. Pricing is <i>Per Room</i> (flat) or <i>Per Person</i> (occupancy tiers). Each plan also has extra adult and child rates, a cancellation policy (free until X days/hours before check-in, then a charge), and inclusions. Use <b>Bulk / Date-Range Pricing</b> to set daily prices, and <b>Sync to OTAs</b> to push current rates. New cancellation terms apply only to bookings made after saving.</li>
+    <li><b>Meal Plans:</b> add a standard plan (for example Room Only/EP, Breakfast/CP, Half Board/MAP, Full Board/AP) with a price per room per night.</li>
+    <li><b>Extras:</b> add-ons such as extra bed or airport pick-up. Each is charged per night or once per stay, per unit, and taxed either "with accommodation" or with its own tax.</li>
+    <li><b>Taxes:</b> percentage, fixed or slab-based rules (for example GST slabs by nightly rate). Editing a tax creates a new version from an effective date; history is not overwritten. Tax set-up is the accountant's decision.</li>
+  </ul>
+</section>
+
+<!-- ============================== PART 11 ============================== -->
+<section class="part">
+  <div class="kicker">Part 11</div>
+  <h2>Direct TAC, Users, Activity Log, Reports, Settings</h2>
+  <h3>11.1 Direct TAC (travel agent commission)</h3>
+  <ul>
+    <li><b>Tier Plans:</b> commission tiers, either a percentage of the nightly rate or a flat amount per room per night. Changing a rate creates a new rate from today; existing bookings are never affected.</li>
+    <li><b>Agent Commission:</b> + Add Agent, assign or change a tier, or <b>Revoke</b> (future bookings earn no commission; past bookings are unchanged). Agents are never deleted, only deactivated.</li>
+    <li><b>Agent Reports:</b> bookings and commission per agent, with Export CSV.</li>
+  </ul>
+  <h3>11.2 User Management</h3>
+  <ul>
+    <li><b>In House Users</b> (staff accounts): <b>+ Add New User</b> with Full Name, Email, Mobile, Designation, Username and Password, then <b>Permissions</b> (tick a section, then choose page actions; POS access is a grid per outlet). Tap <b>Create User</b>. Each row shows the user's permissions and their two-step status ("2-step on" or "2-step setup pending"), with <b>Edit</b>, <b>Reset 2-step</b> and <b>Delete</b>.</li>
+    <li><b>Direct Agents:</b> the hotel's own agents (edit or deactivate).</li>
+    <li><b>Guest Users:</b> guest profiles created from bookings, with total stays, last stay and total spent.</li>
+  </ul>
+  <h3>11.3 Activity Log</h3>
+  <p>A running record of bookings, check-ins, cancellations, channel sync and other events, newest first. Filter by Entity, Action, Actor (who did it) and date; <b>Export CSV</b>. Use it to answer "who changed this booking?"</p>
+  <h3>11.4 Reporting</h3>
+  <table>
+    <tr><th style="width:28%">Report</th><th>Shows</th></tr>
+    <tr><td>Revenue Report</td><td>Total revenue, Avg Daily Rate (ADR), RevPAR, booking count, revenue by source (Direct, Direct Agent, Website, Agent, OTA)</td></tr>
+    <tr><td>Booking Report</td><td>Total, cancelled, average booking value, booking status distribution</td></tr>
+    <tr><td>Occupancy Report</td><td>Occupancy rate, rooms occupied, vacant rooms, by room type; pick a period for a per-day breakdown</td></tr>
+    <tr><td>Channel Performance</td><td>Top channel and revenue per channel</td></tr>
+    <tr><td>Guest Demographics</td><td>Domestic vs international, repeat guests, guest origin</td></tr>
+    <tr><td>POS &amp; Purchasing</td><td>Sales by outlet, payment types, daily sales and purchases, sales by category, top products, purchases by supplier</td></tr>
+  </table>
+  <p>Every report has a <b>Period</b> filter and <b>Export CSV</b>.</p>
+  <h3>11.5 Settings</h3>
+  <ul>
+    <li><b>Hotel Settings:</b> hotel and company name, address, GSTIN, phone, notification email, OTA channel connections.</li>
+    <li><b>Property Policy:</b> check-in time, time zone, child policy (infant age, free-child age, child age limit), transport, smoking, liquor, pets, early check-in and late checkout, currency and more.</li>
+    <li><b>Photo Gallery</b> (up to 16 photos, 8 MB each) and <b>Hotel Amenities</b>.</li>
+    <li><b>Account Security</b> (profile menu): change your password (owner account) and two-step verification.</li>
+  </ul>
+  <h3>11.6 Web Booking Engine (owner level)</h3>
+  <p>The hotel's own online booking page: General settings and branding, Payment &amp; Deposit (the hotel's own Razorpay account), Website Display, Cancellation Terms, Offers (discounts, promo codes, minimum nights), Website Refunds (Retry, Mark as refunded, Stop) and Web Requests. Website bookings arrive in the Booking List with source "Website".</p>
+</section>
+
+<!-- ============================== PART 12 ============================== -->
+<section class="part">
+  <div class="kicker">Part 12</div>
+  <h2>Step-by-step daily procedures (SOPs)</h2>
+
+  <h3>12.1 Start of shift (Front Office)</h3>
+  <ol>
+    <li>Sign in and open <span class="path">Dashboard</span>. Read <b>Needs attention</b>.</li>
+    <li>Open <span class="path">Front Desk → Arrivals</span>: note today's arrivals, special requests and any No-Shows from yesterday.</li>
+    <li>Open <span class="path">Front Desk → Departures</span>: open each guest's <b>Folio</b> early and check for pending POS bills and the balance due.</li>
+    <li>Check <span class="path">Room Chart</span> for maintenance blocks and free rooms.</li>
+  </ol>
+
+  <h3>12.2 Walk-in guest</h3>
+  <ol>
+    <li><span class="path">Bookings → Direct Booking</span>: today's date to the check-out date, guests, then <b>Check Availability</b>.</li>
+    <li><b>Book this room</b>: guest name, phone, ID, nationality, advance amount and payment mode, then <b>Confirm Booking</b>.</li>
+    <li><span class="path">Front Desk → Arrivals</span> → <b>Check In</b> → choose room → <b>Confirm Check In</b>.</li>
+  </ol>
+
+  <h3>12.3 Restaurant order for an in-house guest</h3>
+  <ol>
+    <li><span class="path">POS Billing → Open Billing</span> → <b>+ New Bill</b> → add items → <b>Print KOT</b>.</li>
+    <li>Seating Type <b>Room</b>: select the guest; enter Billing Staff.</li>
+    <li><b>Pay @ Checkout</b> → confirm. The amount appears on the guest's folio.</li>
+  </ol>
+
+  <h3>12.4 Guest check-out</h3>
+  <ol>
+    <li><span class="path">Front Desk → Departures</span> → <b>Folio</b>: review charges with the guest.</li>
+    <li>Resolve <b>Pending Charges</b> (Post the POS bills).</li>
+    <li><b>Collect Payment</b> for the balance due (choose the method).</li>
+    <li>Check the guest's GSTIN and name, then <b>Finalize Invoice</b>.</li>
+    <li><b>Check Out</b> → confirm → <b>Print Invoice</b> or <b>Download Invoice</b>.</li>
+  </ol>
+
+  <h3>12.5 Guest extends the stay</h3>
+  <ol>
+    <li><span class="path">Booking List</span> → booking → <b>⋯ → Reschedule Dates</b>.</li>
+    <li>Set the new check-out → <b>Check Availability &amp; Price</b> → review the new price and balance → <b>Confirm Reschedule</b>.</li>
+    <li>If the same room is not free for the extra nights, use <b>Change Room</b> or speak to the supervisor.</li>
+  </ol>
+
+  <h3>12.6 Cancellation and refund</h3>
+  <ol>
+    <li><span class="path">Booking List</span> → <b>⋯ → Cancel Booking</b>. Read the terms shown (free, or the charge amount) and tell the guest.</li>
+    <li>Confirm <b>Cancel booking</b>. Any charge is posted to the folio.</li>
+    <li>If the folio shows money <b>due back</b>, return it as per policy (supervisor), then record it with <b>Refund</b> on the folio.</li>
+  </ol>
+
+  <h3>12.7 Night audit / end of day</h3>
+  <ol>
+    <li><span class="path">Front Desk → Arrivals</span>: guests still not arrived appear under No-Shows. Follow the no-show policy.</li>
+    <li><span class="path">Front Desk → Departures</span>: anyone "Past check-out"? Check them out or reschedule.</li>
+    <li><span class="path">POS Orders</span>: no bills left Open or Held without reason.</li>
+    <li><span class="path">Guest Folios</span>: filter by status; check balances and record any missed payments.</li>
+    <li><span class="path">Reporting</span>: export the Revenue, Booking and Occupancy reports for the day; check the <span class="path">Activity Log</span> for unusual voids, waivers or cancellations.</li>
+  </ol>
+
+  <h3>12.8 New staff member joins (manager)</h3>
+  <ol>
+    <li><span class="path">User Management → In House Users → + Add New User</span>.</li>
+    <li>Fill in the details, give the minimum permissions for the job (Part 3), and set per-outlet POS access.</li>
+    <li><b>Create User</b>. Share the sign-in details privately; they set up two-step verification at first sign-in.</li>
+  </ol>
+</section>
+
+<!-- ============================== PART 13 ============================== -->
+<section class="part">
+  <div class="kicker">Part 13</div>
+  <h2>Troubleshooting: messages and what to do</h2>
+  <table>
+    <tr><th style="width:36%">Message or problem</th><th>Cause and fix</th></tr>
+    <tr><td>A menu or button is missing</td><td>You do not have that permission. Ask your manager (User Management → In House Users → Edit). See the Appendix for the permission name.</td></tr>
+    <tr><td>"You do not have access to any section…"</td><td>Your account has no permissions yet. Ask the owner or manager.</td></tr>
+    <tr><td>"Guest name is required" / "Guest phone number is required"</td><td>Fill both fields in the booking form.</td></tr>
+    <tr><td>"The price has not been calculated yet…"</td><td>Wait a moment for the price summary to appear, then press Confirm again.</td></tr>
+    <tr><td>"Payment Mode is required when Paid Amount is greater than 0"</td><td>Choose Cash, Card, UPI, Bank Transfer or Other, or set Paid Amount to 0.</td></tr>
+    <tr><td>"Minimum stay of N night(s) required…"</td><td>The rate plan has a minimum stay for those dates. Book more nights or choose another rate plan; a manager can change restrictions.</td></tr>
+    <tr><td>"No rooms available – Try different dates or reduce room count"</td><td>Sold out or stop-sell on those dates. Try other dates or room types.</td></tr>
+    <tr><td>"Too many booking requests. Please try again later."</td><td>Many bookings were made in a short time. Wait about a minute and try again; do not click repeatedly.</td></tr>
+    <tr><td>"The dates changed since the last search…"</td><td>Press Check Availability again before continuing.</td></tr>
+    <tr><td>"No rooms of this type are free for these dates" (check-in)</td><td>All rooms of that type are occupied, blocked or inactive. Check Room Chart and Room Numbers, or ask the supervisor.</td></tr>
+    <tr><td>"Pending Charges – This folio has pending POS charges"</td><td>Open or held POS bills are linked to the guest. In the folio's Pending Charges tab, Post them (or a supervisor waives or cancels them). Then check out.</td></tr>
+    <tr><td>"Folio Not Settled – Balance due ₹X"</td><td>Collect Payment for the balance, then Finalize Invoice, then Check Out.</td></tr>
+    <tr><td>"Billing staff is required before payment" (POS)</td><td>Type your name in Billing Staff on the bill, then pay.</td></tr>
+    <tr><td>"Select an in-house guest first" / Pay @ Checkout disabled</td><td>Set Seating Type to Room and pick the guest. Only checked-in guests can be charged.</td></tr>
+    <tr><td>"Select a payment type first"</td><td>Choose Cash, Card, UPI or Other before Paid Invoice.</td></tr>
+    <tr><td>"No new items to send to the kitchen"</td><td>All items already have a KOT. Add new items first.</td></tr>
+    <tr><td>"Please allow pop-ups to print"</td><td>Allow pop-ups for the portal in your browser settings.</td></tr>
+    <tr><td>"This bill is already paid. Click NEW BILL…"</td><td>Start a new bill with + New Bill.</td></tr>
+    <tr><td>Cannot edit an invoice / folio</td><td>It has been finalized (SETTLED). Ask a manager; corrections need a reopen.</td></tr>
+    <tr><td>"Cannot apply restrictions to past dates" / editing disabled for past dates</td><td>Past dates are locked by design.</td></tr>
+    <tr><td>"A change to this booking is still running. Wait for it to finish."</td><td>Another action on the same booking is in progress. Wait a few seconds.</td></tr>
+    <tr><td>"The portal couldn't finish loading"</td><td>Connection problem. Check your internet and press Reload page; nothing you entered was saved or lost.</td></tr>
+    <tr><td>Lost phone for two-step verification</td><td>Use a recovery code, or ask your manager to Reset 2-step in User Management.</td></tr>
+    <tr><td>Forgot password</td><td>Staff: ask your manager to set a new one in User Management. Owner account: use "Forgot password?" on the sign-in page.</td></tr>
+    <tr><td>Anything else failing twice</td><td>Refresh the page, then use <b>Support</b> in the top bar (describe the issue; diagnostics are attached) and tell your manager.</td></tr>
+  </table>
+</section>
+
+<!-- ============================== PART 14 ============================== -->
+<section class="part">
+  <div class="kicker">Part 14</div>
+  <h2>Frequently asked questions</h2>
+  <h4>What is my role in the PMS?</h4>
+  <p>Your role is the set of permissions your manager gave you. Look at your sidebar and compare it with the profiles in Part 3. For example, if you see only Point of Sale → POS Billing and POS Orders, you are set up as F&amp;B billing staff.</p>
+  <h4>Can I take a payment on the booking?</h4>
+  <p>An advance can be entered when creating the booking (Paid Amount + Payment Mode). After that, all payments are recorded on the <b>Guest Folio</b> (Collect Payment / + Add Advance).</p>
+  <h4>Can I check a guest in early, before the check-in date?</h4>
+  <p>Arrivals lists guests due today. For an earlier arrival, reschedule the booking to today first (Reschedule Dates), then check in. Follow the hotel's early check-in policy and charges.</p>
+  <h4>The guest wants a different room type (upgrade)</h4>
+  <p>Room Change only moves between rooms of the same type. A room type change needs a manager decision: usually reschedule or rebook in the new room type, as per policy.</p>
+  <h4>How do I send the booking confirmation again?</h4>
+  <p>Booking List → ⋯ → <b>Send Confirmation</b> (sends the confirmation email) or <b>Download Voucher</b>.</p>
+  <h4>How do I give the guest a GST invoice for their company?</h4>
+  <p>Enter the company <b>GSTIN</b> in the booking (or via Edit Booking) <b>before</b> finalizing the invoice. Then Finalize Invoice → Print or Download Invoice.</p>
+  <h4>Why is a restaurant bill not on the guest's folio?</h4>
+  <p>It was probably paid directly, held, or not charged to the room. Check POS Orders, and the folio's <b>Pending Charges</b> tab, then press <b>Refresh</b> on the folio.</p>
+  <h4>Where do OTA bookings (MakeMyTrip, Booking.com…) appear?</h4>
+  <p>Automatically in the Booking List with the OTA as the source. Changes made on the OTA side show under <b>OTA Modifications</b> for review.</p>
+  <h4>Who changed or cancelled a booking?</h4>
+  <p>Activity Log: filter by the booking (entity) or action; the Actor column shows who did it.</p>
+  <h4>Can I delete a booking?</h4>
+  <p>No. Bookings are cancelled, not deleted, so history and invoices stay complete.</p>
+  <h4>Is there help inside the PMS itself?</h4>
+  <p>Yes. <b>Chat</b> in the top bar opens a help assistant, and <b>Support</b> sends a message to the support team. Do not type guest details, payment information or passwords there.</p>
+</section>
+
+<!-- ============================== PART 15 ============================== -->
+<section class="part">
+  <div class="kicker">Part 15</div>
+  <h2>Glossary</h2>
+  <table>
+    <tr><th style="width:24%">Term</th><th>Meaning</th></tr>
+    <tr><td>PMS</td><td>Property Management System: the software that runs reservations, front desk, billing and more</td></tr>
+    <tr><td>Folio</td><td>A guest's running bill for one room during the stay</td></tr>
+    <tr><td>Finalize (invoice)</td><td>Lock the folio and issue the final invoice; no more edits</td></tr>
+    <tr><td>Advance</td><td>Money paid before or at the start of the stay</td></tr>
+    <tr><td>Void</td><td>Reverse a wrong transaction (kept in history)</td></tr>
+    <tr><td>Waive</td><td>Do not charge the guest for a bill or charge</td></tr>
+    <tr><td>KOT</td><td>Kitchen Order Ticket: the order slip sent to the kitchen</td></tr>
+    <tr><td>Outlet</td><td>A selling point: restaurant, bar, spa, laundry, etc.</td></tr>
+    <tr><td>Pay @ Checkout</td><td>Charge a POS bill to the guest's room folio</td></tr>
+    <tr><td>GRN</td><td>Goods Received Note: the record of goods received from a supplier</td></tr>
+    <tr><td>OTA</td><td>Online Travel Agency (MakeMyTrip, Booking.com, Expedia, Goibibo…)</td></tr>
+    <tr><td>TAC</td><td>Travel Agent Commission</td></tr>
+    <tr><td>Rate plan</td><td>A price package for a room type (for example Room Only, Breakfast), with its own cancellation policy</td></tr>
+    <tr><td>Master / Derived plan</td><td>A derived plan's price follows its master plan plus an adjustment</td></tr>
+    <tr><td>Meal plan codes</td><td>EP/RO = Room Only, CP = with Breakfast, MAP = Half Board, AP = Full Board</td></tr>
+    <tr><td>Stop Sell</td><td>Stop accepting bookings for a room type or rate on given dates</td></tr>
+    <tr><td>Min Stay (Arrival / Through)</td><td>Minimum nights for stays arriving on, or passing through, a date</td></tr>
+    <tr><td>Inventory</td><td>Number of rooms of a type available to sell</td></tr>
+    <tr><td>Maintenance block</td><td>A room taken out of service for dates</td></tr>
+    <tr><td>No-show</td><td>Guest did not arrive on the booked date</td></tr>
+    <tr><td>Superseded</td><td>An old version of a rescheduled booking</td></tr>
+    <tr><td>ADR</td><td>Average Daily Rate: room revenue ÷ room-nights sold</td></tr>
+    <tr><td>RevPAR</td><td>Revenue per Available Room</td></tr>
+    <tr><td>GSTIN</td><td>A business's 15-character GST registration number</td></tr>
+    <tr><td>Two-step verification</td><td>Sign-in with password plus a 6-digit code from an authenticator app</td></tr>
+  </table>
+</section>
+
+<!-- ============================== APPENDIX ============================== -->
+<section class="part">
+  <div class="kicker">Appendix</div>
+  <h2>Complete permission list</h2>
+  <p>This is the full list of permissions a manager can give in <span class="path">User Management → In House Users</span>. Items marked <span class="tag">opt-in</span> must be ticked separately. Point of Sale permissions are given <b>per outlet</b> (or "All outlets").</p>
+  <table>
+    <tr><th style="width:20%">Section</th><th style="width:22%">Page</th><th>Actions</th></tr>
+    <tr><td>Dashboard</td><td>Dashboard</td><td>Open Dashboard</td></tr>
+    <tr><td>Room Chart</td><td>Room Chart</td><td>View · Block rooms · Remove block</td></tr>
+    <tr><td rowspan="2">Bookings</td><td>Direct Booking</td><td>Create · Apply discount <span class="tag">opt-in</span> · Override room rate <span class="tag">opt-in</span> · Exempt room tax <span class="tag">opt-in</span> · Book for an agent <span class="tag">opt-in</span></td></tr>
+    <tr><td>Booking List</td><td>View · Edit · Cancel · Reschedule · Send confirmation · Invoice / voucher PDF · Review OTA changes</td></tr>
+    <tr><td rowspan="5">Room Management</td><td>Inventory</td><td>View · Edit · Generate calendar</td></tr>
+    <tr><td>Restrictions</td><td>View · Set · Remove</td></tr>
+    <tr><td>Availability Grid</td><td>View · Edit</td></tr>
+    <tr><td>Room Types</td><td>View · Create · Edit · Delete</td></tr>
+    <tr><td>Room Numbers</td><td>View · Create · Edit · Delete</td></tr>
+    <tr><td rowspan="3">Front Desk</td><td>Arrivals</td><td>View · Check in</td></tr>
+    <tr><td>Departures</td><td>View · Check out</td></tr>
+    <tr><td>In-House</td><td>View · Change room</td></tr>
+    <tr><td rowspan="4">Rates</td><td>Rate Plans</td><td>View · Create · Edit · Delete · Derive meal plan · Assign rooms · Edit daily prices · Inclusions</td></tr>
+    <tr><td>Meal Plans</td><td>View · Create · Delete</td></tr>
+    <tr><td>Extras</td><td>View · Create · Edit · Delete</td></tr>
+    <tr><td>Taxes</td><td>View · Create · Edit · Delete</td></tr>
+    <tr><td>Guest Folios</td><td>Guest Folios</td><td>View · Add charge · Add payment · Security deposit · Invoice / bill PDF · Waive <span class="tag">opt-in</span> · Void <span class="tag">opt-in</span> · Refund <span class="tag">opt-in</span> · Finalize invoice <span class="tag">opt-in</span></td></tr>
+    <tr><td rowspan="4">Point of Sale<br><span class="small">(per outlet)</span></td><td>POS Management</td><td>Create outlet (hotel-wide) · View outlet · Edit outlet · Create / Edit / Delete category · Create / Edit / Delete product</td></tr>
+    <tr><td>POS Billing</td><td>Billing</td></tr>
+    <tr><td>POS Orders</td><td>View orders</td></tr>
+    <tr><td>Purchasing</td><td>View · Create · Approve / cancel · Receive goods · Add supplier (hotel-wide)</td></tr>
+    <tr><td rowspan="3">Direct TAC</td><td>Tier Plans</td><td>View · Create · Edit</td></tr>
+    <tr><td>Agent Commission</td><td>View · Add agent · Change tier · Revoke</td></tr>
+    <tr><td>Agent Reports</td><td>View</td></tr>
+    <tr><td rowspan="3">User Management</td><td>Direct Agents</td><td>View · Edit</td></tr>
+    <tr><td>Guest Users</td><td>View</td></tr>
+    <tr><td>In House Users</td><td>View · Create · Edit · Edit permissions <span class="tag">opt-in</span> · Reset two-step verification <span class="tag">opt-in</span> · Delete</td></tr>
+    <tr><td>Activity Log</td><td>Activity Log</td><td>Open Activity Log</td></tr>
+    <tr><td>Reporting</td><td>Revenue · Booking · Occupancy · Channel Performance · Guest Demographics · POS &amp; Purchasing</td><td>View (each report separately)</td></tr>
+    <tr><td rowspan="4">Settings</td><td>Hotel Settings</td><td>View · Edit · Sync to OTAs <span class="tag">opt-in</span></td></tr>
+    <tr><td>Property Policy</td><td>View · Edit</td></tr>
+    <tr><td>Photo Gallery</td><td>View · Upload · Reorder · Delete</td></tr>
+    <tr><td>Hotel Amenities</td><td>View · Manage</td></tr>
+  </table>
+  <div class="box ok"><p><b>End of guide.</b> AI assistant: if a question is not answered here, say so honestly and suggest the in-portal <b>Support</b> button or the user's manager. Do not guess.</p></div>
+</section>
+
+</body>
+</html>
